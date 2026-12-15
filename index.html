@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tracker Musical TDAH: plan de estudio de 12 semanas para Guitarra Acústica y Piano / Teclado LKS-PA 30.">
+  <title>Tracker Musical — Plan de 12 semanas (Guitarra & Piano)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Enlace de accesibilidad para saltar directo al foco principal -->
+  <a class="saltar" href="#tarjeta-dia">Saltar a la clase de hoy</a>
+
+  <!-- ================= CABECERA: fecha, semana y etapa ================= -->
+  <header class="cabecera">
+    <h1 class="cabecera__titulo">Tracker Musical</h1>
+    <p class="cabecera__subtitulo">Plan de 12 semanas · pensado para estudiar con calma</p>
+
+    <p class="cabecera__fecha" id="fecha-actual">Cargando fecha…</p>
+
+    <div class="cabecera__chips">
+      <span class="chip" id="chip-semana">Semana — de 12</span>
+      <span class="chip chip--etapa" id="chip-etapa">Etapa —</span>
+    </div>
+
+    <!-- Control discreto de vista previa / simulación de fecha.
+         Sirve para explorar el plan antes del inicio oficial (21/12/2026).
+         La lógica se conecta en app.js; no afecta los tiempos guardados. -->
+    <details class="simulador" id="simulador">
+      <summary>Ver o simular otra fecha del plan</summary>
+      <div class="simulador__cuerpo">
+        <label class="simulador__label" for="input-fecha-simulada">Fecha a visualizar</label>
+        <input class="simulador__input" type="date" id="input-fecha-simulada">
+        <div class="simulador__acciones">
+          <button type="button" class="boton boton--suave" id="btn-aplicar-fecha">Aplicar fecha</button>
+          <button type="button" class="boton boton--fantasma" id="btn-usar-hoy">Volver a la fecha de hoy</button>
+        </div>
+        <p class="simulador__nota">Solo para explorar el cronograma. No cambia tus tiempos guardados.</p>
+      </div>
+    </details>
+  </header>
+
+  <!-- ================= SELECTOR DE PERFIL ================= -->
+  <nav class="perfiles" aria-label="Elegir instrumento">
+    <button type="button" class="perfil" id="btn-perfil-guitarra" data-perfil="guitarra" aria-pressed="false">
+      <span class="perfil__icono" aria-hidden="true">🎸</span>
+      <span class="perfil__nombre">Guitarra Acústica</span>
+      <span class="perfil__ruta">Base → Baladas → Rock → Criolla Peruana</span>
+    </button>
+    <button type="button" class="perfil" id="btn-perfil-piano" data-perfil="piano" aria-pressed="false">
+      <span class="perfil__icono" aria-hidden="true">🎹</span>
+      <span class="perfil__nombre">Piano / Teclado LKS-PA 30</span>
+      <span class="perfil__ruta">Base → TikTok → Rock/Pop → K-Pop/Anime</span>
+    </button>
+  </nav>
+
+  <main class="contenido">
+
+    <!-- ================= FOCO PRINCIPAL: LA CLASE DEL DÍA =================
+         app.js muestra UNO de los tres estados según la fecha local:
+         - #vista-preparacion : antes del lunes 2026-12-21 (cuenta regresiva)
+         - #vista-descanso    : jueves y domingos (aviso tranquilo, sin culpa)
+         - #vista-practica    : día de práctica con turno, micro-bloques y YouTube
+    -->
+    <section class="tarjeta tarjeta--dia" id="tarjeta-dia" aria-live="polite">
+
+      <!-- Estado 1: antes del inicio del plan -->
+      <div class="estado estado--preparacion" id="vista-preparacion" hidden>
+        <p class="estado__emoticono" aria-hidden="true">⏳</p>
+        <h2 class="estado__titulo">El plan aún no comienza</h2>
+        <p class="estado__texto">
+          Tranquilo: la <strong>Semana 1</strong> inicia el lunes <strong>21 de diciembre de 2026</strong>.
+        </p>
+        <p class="estado__cuenta" id="cuenta-regresiva">…</p>
+        <button type="button" class="boton boton--principal" id="btn-probar-semana1">
+          Probar cómo será la Semana 1
+        </button>
+      </div>
+
+      <!-- Estado 2: día de descanso (jueves o domingo) -->
+      <div class="estado estado--descanso" id="vista-descanso" hidden>
+        <p class="estado__emoticono" aria-hidden="true">🌿</p>
+        <h2 class="estado__titulo">Hoy es día de descanso</h2>
+        <p class="estado__texto">
+          Descansar también es parte del entrenamiento: tu cerebro está consolidando
+          la memoria muscular de lo que practicaste.
+        </p>
+        <p class="estado__sugerencia" id="sugerencia-descanso">…</p>
+        <button type="button" class="boton boton--suave" id="btn-practica-libre">
+          Práctica libre (opcional, sin presión)
+        </button>
+      </div>
+
+      <!-- Estado 3: día de práctica (estado visible por defecto) -->
+      <div class="estado estado--practica" id="vista-practica">
+        <p class="estado__turno" id="turno-etiqueta">Turno activo</p>
+        <h2 class="estado__titulo estado__titulo--practica" id="turno-titulo">Mañana · 10:00 a. m. · 45 min</h2>
+        <p class="estado__etapa" id="etapa-dia">Etapa 1: Base Esencial</p>
+
+        <h3 class="estado__subtitulo">Lo que harás hoy</h3>
+        <!-- app.js inserta aquí los microBloques REALES de window.PLAN_MUSICAL
+             (no asumir 15+15+15; el Excel usa 10/20/15, 30/15, etc.):
+             <li class="microbloque">
+               <span class="microbloque__numero">1</span>
+               <span class="microbloque__texto">Acorde D mayor y E mayor</span>
+               <span class="microbloque__minutos">15 min</span>
+             </li> -->
+        <ol class="microbloques" id="lista-microbloques"></ol>
+
+        <!-- Detalle del otro turno, plegado para mantener un solo foco -->
+        <details class="detalle-tarde" id="detalle-tarde">
+          <summary id="detalle-tarde-resumen">Clase de la tarde (3:00 p. m. · 30 min)</summary>
+          <p id="detalle-tarde-texto">…</p>
+        </details>
+
+        <a class="boton boton--youtube" id="enlace-youtube" href="#" target="_blank" rel="noopener noreferrer">
+          ▶ Ver la clase en YouTube
+        </a>
+        <p class="estado__video-titulo" id="video-titulo">…</p>
+      </div>
+    </section>
+
+    <!-- ================= TEMPORIZADOR =================
+         En días de descanso, app.js lo mantiene oculto hasta pulsar
+         "Práctica libre". app.js ajusta el turno activo y los micro-bloques. -->
+    <section class="tarjeta tarjeta--temporizador" id="temporizador">
+      <h2 class="tarjeta__titulo">Temporizador de estudio</h2>
+
+      <div class="selector-turno" role="group" aria-label="Elegir turno de práctica">
+        <button type="button" class="chip-boton" id="btn-turno-manana" aria-pressed="false">
+          ☀️ Mañana · 45 min
+        </button>
+        <button type="button" class="chip-boton" id="btn-turno-tarde" aria-pressed="false">
+          🌤 Tarde · 30 min
+        </button>
+      </div>
+
+      <p class="temporizador__display" id="display-temporizador">00:00</p>
+      <p class="temporizador__bloque-actual" id="bloque-actual">Bloque — de —</p>
+
+      <!-- Un punto por micro-bloque: pendiente / activo / completado -->
+      <div class="temporizador__segmentos" id="segmentos-temporizador" aria-hidden="true"></div>
+
+      <div class="temporizador__controles">
+        <button type="button" class="boton boton--principal" id="btn-iniciar">▶ Iniciar</button>
+        <button type="button" class="boton boton--suave" id="btn-pausar">⏸ Pausar</button>
+        <button type="button" class="boton boton--fantasma" id="btn-reiniciar">↺ Reiniciar</button>
+      </div>
+
+      <!-- Confirmación al terminar un bloque (app.js la muestra/oculta) -->
+      <div class="confirmacion" id="confirmacion" aria-live="polite" hidden>
+        <p class="confirmacion__titulo">🎉 ¡Bloque completado!</p>
+        <p class="confirmacion__pregunta">¿Quieres seguir estudiando otro bloque o finalizar por hoy?</p>
+        <div class="confirmacion__acciones">
+          <button type="button" class="boton boton--principal" id="btn-seguir-estudiando">Seguir con el siguiente bloque</button>
+          <button type="button" class="boton boton--fantasma" id="btn-finalizar-hoy">Finalizar por hoy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESUMEN SEMANAL (Mañana vs. Tarde) ================= -->
+    <section class="tarjeta tarjeta--resumen" id="resumen-semanal">
+      <h2 class="tarjeta__titulo">Tu semana <span class="tarjeta__titulo-secundario" id="resumen-semana-numero">(Semana —)</span></h2>
+
+      <dl class="resumen">
+        <div class="resumen__fila resumen__fila--manana">
+          <dt>☀️ Clase Mañana</dt>
+          <dd id="total-manana">0 min</dd>
+        </div>
+        <div class="resumen__fila resumen__fila--tarde">
+          <dt>🌤 Clase Tarde</dt>
+          <dd id="total-tarde">0 min</dd>
+        </div>
+        <div class="resumen__fila resumen__fila--total">
+          <dt>⏱ Total de la semana</dt>
+          <dd id="total-semana">0 min</dd>
+        </div>
+      </dl>
+
+      <div class="barra" id="barra-progreso" role="progressbar" aria-label="Progreso de la semana" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="barra__relleno" id="barra-relleno"></div>
+      </div>
+      <p class="resumen__meta">Meta semanal: 6 h 15 min (5 días de práctica: 45 min mañana + 30 min tarde).</p>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <p>Abre este archivo con doble clic · Sin servidores, sin cuentas, sin distracciones.</p>
+  </footer>
+
+  <noscript>
+    <p class="aviso-js">Esta aplicación necesita JavaScript activado para mostrar tu clase del día.</p>
+  </noscript>
+
+  <!-- Carga secuencial tradicional (compatible con file://, sin modulos ES): -->
+  <script src="plan-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

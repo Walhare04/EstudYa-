@@ -1,0 +1,731 @@
+/* ============================================================
+   TRACKER MUSICAL TDAH — styles.css
+   Diseño calmado, un solo foco principal y alto contraste suave.
+   Compatible con file:// · Sin dependencias · 100% responsive
+   ============================================================ */
+
+/* ---------- Variables de color (paleta calmada) ---------- */
+:root {
+  --fondo: #f5f1e8;            /* crema cálido, no blanco puro */
+  --tarjeta: #ffffff;
+  --tinta: #2f3542;            /* texto principal, alto contraste sin ser negro duro */
+  --tinta-suave: #6b7280;
+  --acento: #4a7c6f;           /* verde salvia: calma y naturaleza */
+  --acento-oscuro: #3b6357;
+  --acento-suave: #e3efeb;     /* fondos de acento muy tenues */
+  --manana: #b98a2f;           /* dorado apagado para el turno mañana */
+  --manana-suave: #f7ecd7;
+  --tarde: #5b7db1;            /* azul medio apagado para el turno tarde */
+  --tarde-suave: #e4ecf5;
+  --descanso: #7a9a65;         /* verde hierba para descanso */
+  --descanso-suave: #eaf1e3;
+  --peligro-suave: #f3e0e0;
+  --borde: #e2ddd2;
+  --radio: 16px;
+  --sombra: 0 6px 18px rgba(47, 53, 66, 0.07);
+}
+
+/* ---------- Reset básico ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* El atributo hidden manda incluso sobre elementos con display propio (p. ej. el enlace de YouTube) */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+  background-color: var(--fondo);
+  color: var(--tinta);
+  line-height: 1.6;
+  min-height: 100vh;
+  /* Ancho de lectura contenido: reduce el barrido visual lateral */
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ---------- Enlace de accesibilidad ---------- */
+.saltar {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--acento);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  z-index: 50;
+}
+
+.saltar:focus {
+  left: 16px;
+  top: 16px;
+}
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  text-align: center;
+  padding: 12px 0 4px;
+}
+
+.cabecera__titulo {
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  color: var(--acento-oscuro);
+  letter-spacing: 0.5px;
+}
+
+.cabecera__subtitulo {
+  color: var(--tinta-suave);
+  font-size: 0.95rem;
+  margin-top: 2px;
+}
+
+.cabecera__fecha {
+  margin-top: 14px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.cabecera__chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.chip {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--acento-suave);
+  color: var(--acento-oscuro);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--borde);
+}
+
+.chip--etapa {
+  background: var(--tarde-suave);
+  color: var(--tarde);
+  max-width: 100%;
+}
+
+/* ---------- Simulador de fecha (discreto, plegado) ---------- */
+.simulador {
+  margin: 14px auto 0;
+  max-width: 460px;
+  text-align: left;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.simulador summary {
+  cursor: pointer;
+  padding: 12px 18px;
+  font-size: 0.95rem;
+  color: var(--tinta-suave);
+  font-weight: 600;
+  list-style-position: inside;
+}
+
+.simulador[open] summary {
+  border-bottom: 1px solid var(--borde);
+}
+
+.simulador__cuerpo {
+  padding: 14px 18px 16px;
+}
+
+.simulador__label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.simulador__input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 2px solid var(--borde);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--tinta);
+}
+
+.simulador__input:focus {
+  outline: 3px solid var(--acento-suave);
+  border-color: var(--acento);
+}
+
+.simulador__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.simulador__nota {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--tinta-suave);
+}
+
+/* ---------- Selector de perfil ---------- */
+.perfiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 20px 0 18px;
+}
+
+.perfil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 12px;
+  background: var(--tarjeta);
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  font-family: inherit;
+}
+
+.perfil:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra);
+}
+
+.perfil[aria-pressed="true"] {
+  border-color: var(--acento);
+  background: var(--acento-suave);
+  box-shadow: var(--sombra);
+}
+
+.perfil__icono {
+  font-size: 1.8rem;
+}
+
+.perfil__nombre {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+.perfil__ruta {
+  font-size: 0.8rem;
+  color: var(--tinta-suave);
+  text-align: center;
+}
+
+/* ---------- Tarjetas ---------- */
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+.tarjeta__titulo {
+  font-size: 1.25rem;
+  color: var(--acento-oscuro);
+  margin-bottom: 12px;
+}
+
+.tarjeta__titulo-secundario {
+  font-size: 0.95rem;
+  color: var(--tinta-suave);
+  font-weight: 600;
+}
+
+/* ---------- Estados de la clase del día ---------- */
+.estado {
+  text-align: center;
+}
+
+.estado__emoticono {
+  font-size: 2.6rem;
+  margin-bottom: 6px;
+}
+
+.estado__titulo {
+  font-size: 1.35rem;
+  color: var(--tinta);
+  margin-bottom: 8px;
+}
+
+.estado__titulo--practica {
+  color: var(--acento-oscuro);
+}
+
+.estado__turno {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.estado__turno--manana {
+  background: var(--manana-suave);
+  color: var(--manana);
+}
+
+.estado__turno--tarde {
+  background: var(--tarde-suave);
+  color: var(--tarde);
+}
+
+.estado__texto {
+  color: var(--tinta-suave);
+  max-width: 42ch;
+  margin: 0 auto 10px;
+}
+
+.estado__cuenta {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--acento-oscuro);
+  margin-bottom: 14px;
+}
+
+.estado__sugerencia {
+  font-style: italic;
+  color: var(--descanso);
+  max-width: 44ch;
+  margin: 0 auto 14px;
+}
+
+.estado--descanso {
+  background: var(--descanso-suave);
+  border-radius: var(--radio);
+  padding: 26px 18px;
+}
+
+.estado--preparacion {
+  background: var(--manana-suave);
+  border-radius: var(--radio);
+  padding: 26px 18px;
+}
+
+.estado--practica .estado__etapa {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+  background: var(--fondo);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.estado__subtitulo {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--tinta-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 10px;
+}
+
+/* ---------- Micro-bloques ---------- */
+.microbloques {
+  list-style: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 520px;
+  margin: 0 auto 14px;
+}
+
+.microbloque {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.microbloque__numero {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--acento);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.microbloque__texto {
+  font-size: 0.95rem;
+}
+
+.microbloque__minutos {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--acento-oscuro);
+  white-space: nowrap;
+}
+
+/* Bloque activo / completado (app.js agrega estas clases) */
+.microbloque--activo {
+  border-color: var(--acento);
+  background: var(--acento-suave);
+}
+
+.microbloque--completado {
+  border-color: var(--descanso);
+  background: var(--descanso-suave);
+}
+
+.microbloque--completado .microbloque__numero {
+  background: var(--descanso);
+}
+
+/* ---------- Detalle del otro turno ---------- */
+.detalle-tarde {
+  max-width: 520px;
+  margin: 0 auto 16px;
+  text-align: left;
+  border: 1px dashed var(--borde);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.detalle-tarde summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--tinta-suave);
+}
+
+.detalle-tarde p {
+  margin-top: 8px;
+  font-size: 0.92rem;
+  color: var(--tinta);
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-block;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 22px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.boton:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra);
+}
+
+.boton:active {
+  transform: translateY(0);
+}
+
+.boton:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+
+.boton--principal {
+  background: var(--acento);
+  color: #fff;
+}
+
+.boton--principal:hover {
+  background: var(--acento-oscuro);
+}
+
+.boton--suave {
+  background: var(--acento-suave);
+  color: var(--acento-oscuro);
+}
+
+.boton--fantasma {
+  background: transparent;
+  color: var(--tinta-suave);
+  border: 2px solid var(--borde);
+}
+
+.boton--youtube {
+  display: block;
+  margin: 0 auto;
+  max-width: 420px;
+  background: #c4302b;
+  color: #fff;
+}
+
+.boton--youtube:hover {
+  background: #a8261f;
+  filter: brightness(1.05);
+}
+
+.estado__video-titulo {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+  max-width: 52ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Temporizador ---------- */
+.tarjeta--temporizador {
+  text-align: center;
+}
+
+.selector-turno {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.chip-boton {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--borde);
+  background: var(--tarjeta);
+  color: var(--tinta-suave);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.chip-boton[aria-pressed="true"] {
+  border-color: var(--acento);
+  background: var(--acento-suave);
+  color: var(--acento-oscuro);
+}
+
+.temporizador__display {
+  font-size: clamp(3.4rem, 14vw, 5rem);
+  font-weight: 700;
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+  line-height: 1.1;
+  margin: 6px 0;
+}
+
+.temporizador__bloque-actual {
+  color: var(--tinta-suave);
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.temporizador__segmentos {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.segmento {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--borde);
+}
+
+.segmento--activo {
+  background: var(--manana);
+}
+
+.segmento--completado {
+  background: var(--descanso);
+}
+
+.temporizador__controles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ---------- Confirmación "¿Seguir estudiando?" ---------- */
+.confirmacion {
+  margin-top: 18px;
+  background: var(--acento-suave);
+  border: 1px solid var(--acento);
+  border-radius: var(--radio);
+  padding: 20px;
+  text-align: center;
+}
+
+.confirmacion__titulo {
+  font-size: 1.3rem;
+  color: var(--acento-oscuro);
+  margin-bottom: 6px;
+}
+
+.confirmacion__pregunta {
+  color: var(--tinta);
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.confirmacion__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ---------- Resumen semanal ---------- */
+.resumen {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.resumen__fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--borde);
+}
+
+.resumen__fila dt {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.resumen__fila dd {
+  font-weight: 700;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.resumen__fila--manana {
+  background: var(--manana-suave);
+}
+
+.resumen__fila--manana dt,
+.resumen__fila--manana dd {
+  color: var(--manana);
+}
+
+.resumen__fila--tarde {
+  background: var(--tarde-suave);
+}
+
+.resumen__fila--tarde dt,
+.resumen__fila--tarde dd {
+  color: var(--tarde);
+}
+
+.resumen__fila--total {
+  background: var(--acento-suave);
+}
+
+.resumen__fila--total dt,
+.resumen__fila--total dd {
+  color: var(--acento-oscuro);
+}
+
+/* ---------- Barra de progreso ---------- */
+.barra {
+  height: 14px;
+  background: var(--borde);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.barra__relleno {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--acento), var(--descanso));
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.resumen__meta {
+  font-size: 0.82rem;
+  color: var(--tinta-suave);
+  text-align: center;
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  text-align: center;
+  color: var(--tinta-suave);
+  font-size: 0.82rem;
+  padding: 18px 0 8px;
+}
+
+/* ---------- Aviso sin JavaScript ---------- */
+.aviso-js {
+  text-align: center;
+  background: var(--peligro-suave);
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  .tarjeta {
+    padding: 18px;
+  }
+
+  .temporizador__controles .boton,
+  .confirmacion__acciones .boton {
+    width: 100%;
+  }
+
+  .microbloque {
+    grid-template-columns: 30px 1fr;
+  }
+
+  .microbloque__minutos {
+    grid-column: 2;
+    justify-self: end;
+    font-size: 0.8rem;
+  }
+}
+
+/* ---------- Movimiento reducido (accesibilidad) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
